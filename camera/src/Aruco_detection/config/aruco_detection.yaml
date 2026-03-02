@@ -1,0 +1,31 @@
+# ArUco Detection 参数配置
+# ============================
+
+# ArUco 字典类型
+# 可选: DICT_4X4_50, DICT_4X4_100, DICT_4X4_250, DICT_4X4_1000,
+#       DICT_5X5_50, DICT_5X5_100, DICT_5X5_250, DICT_5X5_1000,
+#       DICT_6X6_50, DICT_6X6_100, DICT_6X6_250, DICT_6X6_1000,
+#       DICT_7X7_50, DICT_7X7_100, DICT_7X7_250, DICT_7X7_1000
+aruco_dict: "DICT_5X5_1000"
+
+# 标记物理边长 (米)
+marker_length: 0.20
+
+# 误差纠正率 (0.0~1.0)
+# 0.0 = 不允许任何位错误 (最严格, 不会误检)
+# 0.6 = 默认值 (允许60%位错误, 容易误检)
+# 建议: 先用0.0, 如果漏检严重可逐步提高到0.1~0.2
+error_correction_rate: 0.0
+
+# 输入话题
+image_topic: "/camera/color/image_raw"
+camera_info_topic: "/camera/color/camera_info"
+
+# TF 坐标系
+camera_frame: "camera_color_optical_frame"
+
+# 是否发布 TF
+publish_tf: true
+
+# 是否发布带标注的可视化图像
+publish_image: true

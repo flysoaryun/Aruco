@@ -1,0 +1,27 @@
+# ── 编译产物 ──────────────────────────────────────
+camera/build/
+camera/devel/
+camera/install/
+camera/logs/
+
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+*.egg
+
+# ── 生成的 ArUco 标记输出 ─────────────────────────
+output/
+
+# ── IDE / 编辑器 ─────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────
+.DS_Store
+Thumbs.db
