@@ -9,7 +9,7 @@
 aruco_dict: "DICT_5X5_1000"
 
 # 标记物理边长 (米)
-marker_length: 0.20
+marker_length: 0.2
 
 # 误差纠正率 (0.0~1.0)
 # 0.0 = 不允许任何位错误 (最严格, 不会误检)
@@ -18,7 +18,8 @@ marker_length: 0.20
 error_correction_rate: 0.0
 
 # 输入话题
-image_topic: "/camera/color/image_raw"
+# 使用 fisheye_undistort 去畸变后的图像 (若直接用原始图像改回 /camera/color/image_raw)
+image_topic: "/camera/image_undistorted"
 camera_info_topic: "/camera/color/camera_info"
 
 # TF 坐标系

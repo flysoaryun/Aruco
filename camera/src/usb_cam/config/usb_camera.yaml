@@ -1,0 +1,19 @@
+# USB Camera 参数配置
+# ============================
+
+# 设备号 (/dev/videoX)
+device_id: 0
+
+# 分辨率
+width: 640
+height: 480
+
+# 帧率 (fps)
+fps: 30
+
+# 曝光时间 (ms), 设为 0 或负数则使用自动曝光
+# 常用值: 1, 3, 5, 10, 20, 50
+exposure_ms: 100
+
+# 坐标系名称
+camera_frame: "camera_color_optical_frame"

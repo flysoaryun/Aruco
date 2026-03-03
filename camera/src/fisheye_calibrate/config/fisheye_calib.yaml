@@ -1,0 +1,38 @@
+%YAML:1.0
+---
+model_type: "KANNALA_BRANDT"
+camera_name: "fisheye_camera"
+image_width: 640
+image_height: 480
+
+# KB distortion: theta_d = theta + k1*theta^3 + k2*theta^5 + k3*theta^7 + k4*theta^9
+distortion_coefficients:
+  k1: -1.701330104719e-02
+  k2: -4.174492470419e-03
+  k3: 2.687506948982e-03
+  k4: -6.893229846476e-04
+
+# Intrinsics
+intrinsics:
+  fx: 264.0319818226
+  fy: 263.8555590578
+  cx: 337.9688023179
+  cy: 242.8614073388
+
+# KB projection parameters (kalibr/basalt compatible)
+projection_parameters:
+  k2: -1.701330104719e-02
+  k3: -4.174492470419e-03
+  k4: 2.687506948982e-03
+  k5: -6.893229846476e-04
+  mu: 2.640319818226e+02
+  mv: 2.638555590578e+02
+  u0: 3.379688023179e+02
+  v0: 2.428614073388e+02
+
+rms_reprojection_error: 0.23720496
+
+calibration_info:
+  board_size: "11x8"
+  square_size_m: 0.03
+  num_images_used: 17

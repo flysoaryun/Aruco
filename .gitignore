@@ -3,6 +3,7 @@ camera/build/
 camera/devel/
 camera/install/
 camera/logs/
+camera/.catkin_workspace
 
 # ── Python ────────────────────────────────────────
 __pycache__/
@@ -14,6 +15,12 @@ dist/
 
 # ── 生成的 ArUco 标记输出 ─────────────────────────
 output/
+
+# ── 拍照 / 标定图片及结果 ─────────────────────────
+captures/
+
+# ── 子仓库 (robot_eyes 有独立 .git) ──────────────
+robot_eyes/
 
 # ── IDE / 编辑器 ─────────────────────────────────
 .vscode/

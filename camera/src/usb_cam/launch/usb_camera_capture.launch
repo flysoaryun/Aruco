@@ -1,0 +1,8 @@
+<launch>
+  <!-- USB Camera Capture: 按 'c' 拍照, 按 'q' 退出 -->
+  <node name="usb_camera_capture_node" pkg="usb_cam" type="usb_camera_capture.py" output="screen">
+    <rosparam file="$(find usb_cam)/config/usb_camera.yaml" command="load" />
+    <!-- 拍照保存目录 -->
+    <param name="save_dir" value="$(env HOME)/project/Aruco/captures" />
+  </node>
+</launch>

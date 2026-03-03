@@ -2,6 +2,6 @@
   <!-- ArUco Detection Node -->
   <node name="aruco_detection_node" pkg="Aruco_detection" type="aruco_detection_node.py" output="screen">
     <!-- 加载参数配置 -->
-    <rosparam file="$(find Aruco_detection)/config/aruco_detection.yaml" command="load" />
+    <rosparam file="$(find Aruco_detection)/config/aruco_detection_usb.yaml" command="load" />
   </node>
 </launch>

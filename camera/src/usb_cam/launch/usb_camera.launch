@@ -1,0 +1,31 @@
+<launch>
+  <!--
+    USB Camera 启动文件
+    ==================
+    num_cameras: 摄像头数量 (1 或 2)
+      1 = 只启动 cam0
+      2 = 启动 cam0 + cam1
+    
+    每个摄像头的参数 (曝光、分辨率等) 在各自的 yaml 文件中独立配置:
+      config/usb_camera_cam0.yaml
+      config/usb_camera_cam1.yaml
+    
+    用法:
+      roslaunch usb_cam usb_camera.launch                   (默认1个)
+      roslaunch usb_cam usb_camera.launch num_cameras:=2    (启动2个)
+  -->
+  <arg name="num_cameras" default="1" />
+
+  <!-- ═══ 摄像头 0 (始终启动) ═══ -->
+  <node name="usb_cam0" pkg="usb_cam" type="usb_camera_node.py" output="screen">
+    <rosparam file="$(find usb_cam)/config/usb_camera_cam0.yaml" command="load" />
+  </node>
+
+  <!-- ═══ 摄像头 1 (num_cameras >= 2 时启动) ═══ -->
+  <group if="$(eval arg('num_cameras') >= 2)">
+    <node name="usb_cam1" pkg="usb_cam" type="usb_camera_node.py" output="screen">
+      <rosparam file="$(find usb_cam)/config/usb_camera_cam1.yaml" command="load" />
+    </node>
+  </group>
+
+</launch>

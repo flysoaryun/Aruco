@@ -1,0 +1,11 @@
+<launch>
+  <!-- USB Camera + ArUco Detection 一键启动 -->
+
+  <!-- USB 摄像头 -->
+  <include file="$(find usb_cam)/launch/usb_camera.launch" />
+
+  <!-- ArUco 检测 -->
+  <node name="aruco_detection_node" pkg="Aruco_detection" type="aruco_detection_node.py" output="screen">
+    <rosparam file="$(find Aruco_detection)/config/aruco_detection_usb.yaml" command="load" />
+  </node>
+</launch>

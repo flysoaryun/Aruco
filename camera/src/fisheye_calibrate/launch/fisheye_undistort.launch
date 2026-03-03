@@ -1,0 +1,37 @@
+<launch>
+  <!--
+    鱼眼去畸变节点启动文件
+    =======================
+    订阅 usb_cam 发布的原始鱼眼图像, 发布去畸变后的图像.
+
+    参数:
+      focal_scale   焦距缩放比, 越小视野越大 (默认 0.4)
+      out_width     输出图像宽度, 0=与输入相同 (默认 0)
+      out_height    输出图像高度, 0=与输入相同 (默认 0)
+      image_topic   输入图像话题
+      output_topic  输出图像话题
+
+    用法:
+      roslaunch fisheye_calibrate fisheye_undistort.launch
+      roslaunch fisheye_calibrate fisheye_undistort.launch focal_scale:=0.6
+      roslaunch fisheye_calibrate fisheye_undistort.launch out_width:=1280 out_height:=720
+  -->
+  <arg name="focal_scale"       default="0.4" />
+  <arg name="out_width"         default="1280" />
+  <arg name="out_height"        default="240" />
+  <arg name="image_topic"       default="/camera/color/image_raw" />
+  <arg name="output_topic"      default="/camera/image_undistorted" />
+  <arg name="camera_info_topic" default="/camera/color/camera_info" />
+
+  <node name="fisheye_undistort" pkg="fisheye_calibrate" type="fisheye_undistort_node.py" output="screen">
+    <param name="calib_file"         value="fisheye_calib.yaml" />
+    <param name="focal_scale"        value="$(arg focal_scale)" />
+    <param name="out_width"          value="$(arg out_width)" />
+    <param name="out_height"         value="$(arg out_height)" />
+    <param name="image_topic"        value="$(arg image_topic)" />
+    <param name="output_topic"       value="$(arg output_topic)" />
+    <param name="camera_info_topic"  value="$(arg camera_info_topic)" />
+    <param name="camera_frame"       value="camera_color_optical_frame" />
+  </node>
+
+</launch>
